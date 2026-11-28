@@ -105,9 +105,24 @@ export const meter = {
 
 /** Zoo UI's code surface: near-black in BOTH themes — the one surface that does not follow the page. */
 export const code = {
-  wrap: 'relative flex items-start gap-3 py-3 pr-3 pl-4 bg-(--ui-color-neutral-900) dark:bg-(--ui-color-neutral-950) text-(--ui-color-neutral-100) border border-(--ui-color-neutral-700) rounded-md font-mono font-normal text-sm leading-[1.6] [container-type:inline-size]',
+  wrap: 'relative py-3 pr-3 pl-4 bg-(--ui-color-neutral-900) dark:bg-(--ui-color-neutral-950) text-(--ui-color-neutral-100) border border-(--ui-color-neutral-700) rounded-md font-mono font-normal text-sm leading-[1.6] [container-type:inline-size]',
+  /** line (and a block of one line): prompt, code, lang and copy share one row. block (multi-line code): the code
+   *  takes the whole width and lang and copy sit over its top-right corner, so a tall block gives up no column. */
+  layout: {
+    line: 'flex items-start gap-3',
+    block: 'block',
+  },
   prompt: 'text-(--ui-color-primary-300) select-none flex-none',
-  pre: 'm-0 flex-1 min-w-0 overflow-x-auto [font:inherit]',
+  pre: {
+    line: 'm-0 flex-1 min-w-0 overflow-x-auto [font:inherit]',
+    /* pt-6 drops the first line below the toolbar (top-2 + h-6 ends 8px under the wrap's own py-3) */
+    block: 'm-0 pt-6 overflow-x-auto [font:inherit]',
+  },
+  /** lang and copy: flex items of the row (display: contents), or the corner toolbar of multi-line code */
+  bar: {
+    line: 'contents',
+    block: 'absolute top-2 right-2 flex items-center gap-3',
+  },
   lang: 'flex-none order-2 self-center font-mono font-medium text-xs leading-[1.2] tracking-[0.08em] uppercase text-(--ui-color-neutral-400)',
   copy: `appearance-none flex-none order-3 h-6 px-2 inline-flex items-center gap-1.5 bg-transparent border border-(--ui-color-neutral-700) rounded-sm text-(--ui-color-neutral-400) font-sans font-medium text-xs leading-[1.2] cursor-pointer hover:text-(--ui-color-neutral-100) hover:border-(--ui-color-neutral-400) data-[done=true]:text-(--ui-color-primary-300) data-[done=true]:border-(--ui-color-primary-300) ${focus}`,
   /** the secret: one click selects all of it, the fallback when the clipboard refuses */
