@@ -33,6 +33,10 @@ const parts = computed(() => {
       : [{ text: chunk, tok: false }]);
 });
 
+/** A block of one line (a shown-once token, an `export`) keeps the row: the toolbar beside it costs no height, where
+ *  the corner toolbar would leave an empty band above the code. Only multi-line code gets the corner toolbar. */
+const layout = computed(() => (props.variant === "block" && props.code.includes("\n") ? "block" : "line"));
+
 let reset: ReturnType<typeof setTimeout> | undefined;
 async function copy() {
   try {
@@ -52,11 +56,13 @@ onBeforeUnmount(() => clearTimeout(reset));
 <template>
   <code v-if="variant === 'inline'" :class="cx(ident.base, ident.kind.package)">{{ code }}</code>
 
-  <div v-else :class="codeCls.wrap">
+  <div v-else :class="cx(codeCls.wrap, codeCls.layout[layout])">
     <span v-if="variant === 'line' && prompt" :class="codeCls.prompt">{{ prompt }}</span>
-    <pre :class="cx(codeCls.pre, wrap ? 'whitespace-pre-wrap break-all @max-[359px]:whitespace-pre @max-[359px]:break-normal' : 'whitespace-pre')"><template v-for="(p, i) in parts" :key="i"><span v-if="p.tok" :class="codeCls.tok">{{ p.text }}</span><template v-else>{{ p.text }}</template></template></pre>
-    <span v-if="lang" :class="codeCls.lang">{{ lang }}</span>
-    <button type="button" :class="codeCls.copy" :data-done="result === 'copied'" @click="copy">{{ result === "copied" ? "copied" : result === "failed" ? "copy failed" : "copy" }}</button>
+    <pre :class="cx(codeCls.pre[layout], wrap ? 'whitespace-pre-wrap wrap-anywhere @max-[359px]:whitespace-pre @max-[359px]:wrap-normal' : 'whitespace-pre')"><template v-for="(p, i) in parts" :key="i"><span v-if="p.tok" :class="codeCls.tok">{{ p.text }}</span><template v-else>{{ p.text }}</template></template></pre>
+    <div :class="codeCls.bar[layout]">
+      <span v-if="lang" :class="codeCls.lang">{{ lang }}</span>
+      <button type="button" :class="codeCls.copy" :data-done="result === 'copied'" @click="copy">{{ result === "copied" ? "copied" : result === "failed" ? "copy failed" : "copy" }}</button>
+    </div>
     <!-- a changed button label is not announced; this is -->
     <span class="sr-only" role="status">{{ result === "copied" ? "Copied to clipboard" : result === "failed" ? "Couldn't copy — select the text and copy it" : "" }}</span>
   </div>
