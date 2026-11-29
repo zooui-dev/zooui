@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1
+
+### 🩹 Fixes
+
+- [#44](https://github.com/zooui-dev/zooui/pull/44) [`967ff7b`](https://github.com/zooui-dev/zooui/commit/967ff7b0875f0f955ef74f749ef20fd8ba81286c) - ZCodeBlock's block variant gives multi-line code the block's full width, with the language label and copy button over its top-right corner
+
 ## 0.4.0
 
 ### 🚀 Enhancements

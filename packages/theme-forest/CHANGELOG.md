@@ -1,5 +1,12 @@
 # @zooui/theme-forest
 
+## 0.4.1
+
+### Patch Changes
+
+- Updated dependencies
+  - @zooui/nuxt@0.4.1
+
 ## 0.4.0
 
 ### Patch Changes
