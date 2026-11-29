@@ -37,6 +37,16 @@ plain Nuxt UI. Three rules:
   Tailwind registration fails the build.
 - **Wrap the app in `<UApp>`.** Nuxt UI mounts toasts, tooltips and overlays through it.
 
+The base has two hooks a product sets in its own CSS, after the import: a hue map for
+[`data-accent`](https://github.com/zooui-dev/zooui/blob/main/packages/nuxt/docs/accents-and-edges.md) sections, and
+`--zoo-placeholder`, the ink of the pattern ZDateField, ZMonthField and ZYearField show while empty (Nuxt UI's
+placeholder ink until set; the product's to contrast-check on its input fill,
+[more](https://github.com/zooui-dev/zooui/blob/main/packages/nuxt/docs/date-field.md)):
+
+```css
+:root { --zoo-placeholder: light-dark(var(--color-slate-600), var(--color-slate-400)); }
+```
+
 ## Versions
 
 | | Minimum | |

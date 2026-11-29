@@ -1,7 +1,9 @@
 # ZMaskedInput
 
 A text input with a mask: `(555) 123-4567`, `123-45-6789`, `AB-1234`. It is Nuxt UI's `UInput`: every other
-attribute (`size`, `color`, `placeholder`, `disabled`, `readonly`, `ui`, `aria-*`, `class`) falls through to it. The
+attribute (`size`, `color`, `placeholder`, `disabled`, `readonly`, `ui`, `aria-*`, `class`) falls through to it. Its
+placeholder is the caller's text and keeps the input's own ink, not the entry fields' `--zoo-placeholder`
+([why](date-field.md)). The
 mask rules are `utils/masked-input.ts`, framework-free, auto-imported in a product and importable anywhere as
 `@zooui/nuxt/masked-input`; they are tested by `scripts/masked-input.test.mjs`.
 

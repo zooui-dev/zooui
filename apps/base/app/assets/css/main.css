@@ -19,6 +19,13 @@
   --color-brand-navy: #131353;
 }
 
+/* The product's placeholder ink for the entry fields (ZDateField, ZMonthField, ZYearField), the base's hook: darker
+   than Nuxt UI's dimmed ink so their pattern clears 4.5:1 on the pale input fill above, in both modes. Other inputs
+   keep Nuxt UI's. */
+@layer base {
+  :root { --zoo-placeholder: light-dark(var(--color-slate-600), var(--color-slate-400)); }
+}
+
 /* The product's hue map for data-accent (the roles are the base's). Cyan points two stops elsewhere and sets one
    role outright. */
 @layer base {

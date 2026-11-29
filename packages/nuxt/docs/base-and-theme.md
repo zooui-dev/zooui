@@ -21,6 +21,7 @@ export default defineNuxtConfig({
 @theme { --text-sm: 0.9375rem; --color-val-input: light-dark(var(--color-sky-900), var(--color-sky-200)); }
 @utility section-label { /* … */ }
 @layer base { [data-accent='teal'] { --a-600: var(--color-teal-600); /* … */ } }
+@layer base { :root { --zoo-placeholder: light-dark(var(--color-slate-600), var(--color-slate-400)); } }
 ```
 
 The palette goes in the product's `app.config.ts` (`ui.colors: { primary: 'sky', neutral: 'slate', … }`), as with
@@ -48,6 +49,7 @@ on Forest.
 | Ground | Nuxt UI's (`--ui-bg`) | Forest's paper under light pages |
 | Nuxt UI restyling | none | mono badges, kbd and table headers; striped alerts; toast edges, no progress bar; nu-grid |
 | Color mode | untouched: the product's key and default | `storageKey: 'zooui-color-mode'` |
+| Product hooks | `data-accent` hue maps; `--zoo-placeholder`, the entry fields' placeholder ink (Nuxt UI's until set; [why](date-field.md)) | `--zoo-placeholder` set to a contrast-checked ink on Forest's input fill |
 | Also | `color-scheme` on the root, `data-accent` roles, `hatch`, the SSR label fix, Z\* icons bundled, `testing/find-conflicts` | — |
 
 **Why two layers, not an option.** Nuxt merges every layer's `app.config` into the product's, and a product's
