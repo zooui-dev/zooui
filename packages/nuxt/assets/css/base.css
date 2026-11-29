@@ -25,6 +25,13 @@
   :root { color-scheme: light; }
   .dark { color-scheme: dark; }
 
+  /* The entry fields' placeholder ink (ZDateField, ZMonthField, ZYearField), whose placeholder is the pattern they read,
+     "MM/DD/YYYY": a value's shape, so it must read as nothing entered yet and still clear 4.5:1 on the product's input
+     fill, which only the product knows. Nuxt UI's own placeholder ink until a product sets it, after this import:
+     `:root { --zoo-placeholder: light-dark(…, …); }`, in @layer base or unlayered (light-dark() resolves through the
+     color-scheme above). Other inputs keep Nuxt UI's. */
+  :root { --zoo-placeholder: var(--ui-text-dimmed); }
+
   /* Per-section accent, `data-accent`. A container names a hue (`<main data-accent="teal">`) and everything in it
      paints with six ROLES instead of a hard-coded hue — the contract components read:
        --accent         solid: an icon tile, a band's rule, a colored edge

@@ -33,6 +33,8 @@ announce exactly as ZDateField does. What differs is how the text is read and th
   **`@icon-click`** (a **`#leading`** slot takes its place), `calendar-icon`, `clear-label` and `choose-label` (the
   buttons' names: "Clear month", "Choose a month", "Clear year", "Choose a year"), Alt+↓ to open the calendar, and an
   exposed `focus()`. Attributes go to the input, as on ZDateField.
+- **The placeholder's ink** is the product's `--zoo-placeholder`, as on ZDateField ([its docs](date-field.md)): Nuxt
+  UI's placeholder ink until the product sets it, and the product's to contrast-check against its own input fill.
 
 ## ZMonthField
 

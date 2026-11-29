@@ -78,8 +78,24 @@ instant, and every conversion to a day goes through a time zone. A `CalendarDate
   where the zone is the server's). Server code that needs the business's today wants
   `Temporal.Now.plainDateISO(companyZone)` instead.
 - **Look.** Nuxt UI's `UInput` and `UCalendar` in the product's colors; while the calendar is open the field takes
-  Nuxt UI's `highlight` ring. The placeholder keeps the input's own ink: a product that wants it darker (its own
-  placeholder color token) passes `:ui="{ base: 'placeholder:…' }"` or sets it on `ui.input` in `app.config`.
+  Nuxt UI's `highlight` ring.
+- **The placeholder's ink** is `--zoo-placeholder`, a token the base stylesheet declares. The placeholder is the
+  pattern, `MM/DD/YYYY`: a value's shape, so its ink has to read as nothing entered yet, not as a date someone typed.
+  Unset, it is Nuxt UI's own placeholder ink (`var(--ui-text-dimmed)`), so nothing changes. A product sets it once,
+  after the `base.css` import, in `@layer base` or unlayered:
+
+  ```css
+  :root { --zoo-placeholder: light-dark(var(--color-slate-600), var(--color-slate-400)); }
+  ```
+
+  `light-dark()` resolves in a production build too, through the base's `color-scheme`. The value is the product's to
+  contrast-check: its pattern must clear 4.5:1 on the product's own input fill, in both modes, which only the product
+  knows (Forest sets one that does on its fill). It reaches ZDateField, ZMonthField and ZYearField, and nothing else:
+  every other input keeps Nuxt UI's ink. One field's `:ui="{ base: 'placeholder:…' }"` still wins over the token; a
+  placeholder class on `ui.input` in `app.config` does not (the token's class replaces it), so set the token instead.
+  ZMaskedInput and ZNumberInput don't take it: neither draws a placeholder of its own (the mask is not shown until
+  typed, and `tax-id`'s is words, "SSN or EIN"), so theirs is the caller's text and keeps the input's ink, as any
+  `UInput`'s does. A caller who writes a sample value there passes `ui.base` for that field.
 
 **The parser** is framework-free TypeScript, auto-imported in a product and importable anywhere as
 `@zooui/nuxt/date-entry` (a server route, a domain package): `parseDateEntry`, `formatDateEntry`, `commitDateEntry`,

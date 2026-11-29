@@ -252,9 +252,9 @@ defineExpose({ focus: focusInput })
 <template>
   <UPopover v-model:open="open" :content="popoverContent" :portal="portal">
     <template #anchor>
-      <!-- The placeholder keeps the input's own ink, the product's: a product may darken it (a value's shape must not
-           read as a value someone typed), through `ui.base` or its app.config's input. While the calendar is open the
-           field takes Nuxt UI's highlight ring, so it reads as the one being edited. -->
+      <!-- The placeholder is the pattern, a value's shape, so it takes the product's placeholder ink, --zoo-placeholder
+           (base.css), rather than every input's; the caller's `ui.base` comes after it and wins. While the calendar is
+           open the field takes Nuxt UI's highlight ring, so it reads as the one being edited. -->
       <UInput
         ref="inputCmp"
         :model-value="text"
@@ -266,7 +266,7 @@ defineExpose({ focus: focusInput })
         :disabled="disabled"
         :placeholder="placeholder ?? engine.pattern"
         :highlight="highlight || open || !!problem"
-        :ui="{ ...ui, root: `group ${ui?.root ?? ''}` }"
+        :ui="{ ...ui, root: `group ${ui?.root ?? ''}`, base: `placeholder:text-(--zoo-placeholder) ${ui?.base ?? ''}` }"
         @update:model-value="onType"
         @keydown="onKeydown"
         @blur="onBlur"

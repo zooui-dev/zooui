@@ -83,6 +83,11 @@ leaves `--ui-bg` white: everything Nuxt UI draws on `bg-default` stays white and
 UI's ground — its neutral-900 already is Forest's dark ground. An app that paints its own wrapper with `bg-default`
 hides the ground; let the body show through.
 
+**Placeholder.** The entry fields' placeholder (ZDateField's `MM/DD/YYYY`, the base's `--zoo-placeholder`) is one
+step toward the text from Nuxt UI's dimmed ink, which is under 4.5:1 on Forest's input fill: neutral-500 in light,
+neutral-400 in dark. `components.spec.ts` holds it to 4.5:1 on every scheme in both modes. A product's own value, after
+`forest.css`, wins.
+
 ## Schemes
 
 A scheme only redefines raw ramps (`--pine-*`, `--teal-*`, its success/info pair, and for Ember `--amber-*`), so

@@ -72,13 +72,14 @@ for (const mode of ['light', 'dark'] as const) {
   test(`ZDateField (${mode}): the product's input variant and primary, and its own placeholder ink`, async ({ page }) => {
     if (mode === 'dark') await setDark(page)
     // The value ink is the product's input variant (app.config: text-val-input); the ring, the focused icon and the
-    // picked day are its primary (sky: 500 light, 400 dark, by Nuxt UI's rule); the placeholder is Nuxt UI's dimmed
-    // ink in the product's neutral (slate), not one the component chose.
+    // picked day are its primary (sky: 500 light, 400 dark, by Nuxt UI's rule); the placeholder is the product's
+    // --zoo-placeholder (main.css: slate 600 light, 400 dark), not one the component chose. tests/placeholder.spec.ts
+    // has the rest of it.
     const primary = mode === 'light' ? TW['sky-500'] : TW['sky-400']
     const { got, wanted } = await paint(page, {
       text: mode === 'light' ? TW['sky-900'] : TW['sky-200'],
       ring: primary, icon: primary, selected: primary,
-      placeholder: 'var(--ui-text-dimmed)',
+      placeholder: mode === 'light' ? 'var(--color-slate-600)' : 'var(--color-slate-400)',
     })
     expect(got).toEqual(wanted)
   })

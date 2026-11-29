@@ -3,7 +3,8 @@
 One number input, so every figure looks and moves the same, formatting as it is typed. It is Nuxt UI's `UInput` (`type="text"`, `inputmode="decimal"`): every other attribute, `size`,
 `color`, `highlight`, `disabled`, `readonly`, `ui`, `aria-*`, falls through to it, the marks and chevrons sit in its
 `leading` and `trailing` slots, and calc's preview in its default slot. It is on Nuxt UI's tokens: marks and chevrons
-in `text-dimmed`, hover `text-default`, the preview `bg-inverted`/`text-inverted`.
+in `text-dimmed`, hover `text-default`, the preview `bg-inverted`/`text-inverted`. A placeholder is the caller's
+text and keeps the input's own ink, not the entry fields' `--zoo-placeholder` ([why](date-field.md)).
 
 | Prop | | |
 | --- | --- | --- |

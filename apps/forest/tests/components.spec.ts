@@ -21,9 +21,10 @@ const setDark = async (page: Page) => {
   await expect(page.locator('html')).toHaveClass(/dark/)
 }
 
-/** One contrast check: a label for the report, the element whose text is measured, and where its background is read
- *  ('self' starts at the element, 'parent' at its parent; either walks up past transparent ancestors). */
-type Check = [label: string, selector: string, bgOf?: 'self' | 'parent']
+/** One contrast check: a label for the report, the element whose text is measured, where its background is read
+ *  ('self' starts at the element, 'parent' at its parent; either walks up past transparent ancestors), and a pseudo-element
+ *  whose text is measured instead ('::placeholder'). */
+type Check = [label: string, selector: string, bgOf?: 'self' | 'parent', pseudo?: string]
 
 /** Contrast of each element's text against its background, all in ONE page.evaluate (a round trip per element made
  *  a per-scheme test too slow for CI). Colors go through a canvas pixel, since computed colors can be oklch or
@@ -33,13 +34,13 @@ const contrasts = (page: Page, checks: Check[]) => page.evaluate((list) => {
   const rgb = (c: string) => { ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = c; ctx.fillRect(0, 0, 1, 1); return [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3) }
   const lum = (c: number[]) => c.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 })
     .reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i]!, 0)
-  return Object.fromEntries(list.map(([label, sel, which]) => {
+  return Object.fromEntries(list.map(([label, sel, which, pseudo]) => {
     const el = document.querySelector(sel)
     if (!el) throw new Error(`contrast: nothing matches ${sel} (${label})`)
     let bgEl: Element | null = which === 'parent' ? el.parentElement : el
     let bg = 'rgba(0, 0, 0, 0)'
     while (bgEl) { bg = getComputedStyle(bgEl).backgroundColor; if (!/rgba\(.*, 0\)$|transparent/.test(bg)) break; bgEl = bgEl.parentElement }
-    const [a, b] = [lum(rgb(getComputedStyle(el).color)), lum(rgb(bg))]
+    const [a, b] = [lum(rgb(getComputedStyle(el, pseudo).color)), lum(rgb(bg))]
     return [label, (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)]
   }))
 }, checks)
@@ -105,7 +106,7 @@ test('ZKicker: mono, uppercase, bracketed in the primary', async ({ page }) => {
 const SCHEMES = ['teal', 'slate-cobalt', 'graphite-violet', 'paper-olive', 'ink-indigo', 'ember']
 // One test per scheme and theme: one reload and one batched read each, so no test grows with the scheme list.
 for (const mode of ['light', 'dark'] as const) {
-  test.describe(`ZIdentifier, ZStatus, the eyebrow and slot chips (${mode}): every ink clears 4.5:1 on its surface`, () => {
+  test.describe(`ZIdentifier, ZStatus, the eyebrow, slot chips and the date placeholder (${mode}): every ink clears 4.5:1 on its surface`, () => {
     for (const scheme of SCHEMES) {
       test(scheme, async ({ page }) => {
         await onScheme(page, scheme, mode)
@@ -116,6 +117,8 @@ for (const mode of ['light', 'dark'] as const) {
           ['eyebrow', '[data-specimen="eyebrow"]'],
           ['slot open', '[data-specimen="slots"] [data-available="true"]'],
           ['slot held', '[data-specimen="slots"] [data-available="false"]'],
+          // an empty ZDateField's pattern, in --zoo-placeholder, on the input's own fill
+          ['date placeholder', '[data-date-specimen="harness"] input[aria-label="Harness date"]', 'self', '::placeholder'],
         ]
         const ratios = await contrasts(page, checks)
         // every check measured: labels are unique, so a dropped one would shrink the result

@@ -182,6 +182,14 @@
     --zoo-ink-info: var(--ui-info);
   }
 }
+/* The entry fields' placeholder (--zoo-placeholder, base.css): their pattern, "MM/DD/YYYY". Nuxt UI's dimmed ink,
+   the base's default, is under 4.5:1 on Forest's input fill (neutral-400 on white, 500 on the dark 900), so Forest
+   takes one step toward the text: the 500 in light, the 400 in dark. Both clear 4.5:1 in every scheme
+   (apps/forest/tests/components.spec.ts) and stay well short of a typed value's ink. A product's own value, after
+   forest.css, wins. */
+@layer base {
+  :root { --zoo-placeholder: light-dark(var(--ui-color-neutral-500), var(--ui-color-neutral-400)); }
+}
 @layer utilities {
   .text-warning { color: var(--zoo-ink-warning); }
   .text-success { color: var(--zoo-ink-success); }
