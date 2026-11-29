@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0
+
+### 🚀 Enhancements
+
+- [#46](https://github.com/zooui-dev/zooui/pull/46) [`6fed47a`](https://github.com/zooui-dev/zooui/commit/6fed47aab64e37bba1f17e0e4658e015f0be31ab) - ZDateField, ZMonthField and ZYearField take their placeholder ink from a new `--zoo-placeholder` token, so a product sets it once in its CSS instead of passing `ui.base` to every field.
+  
+  - Unset, it is Nuxt UI's placeholder ink, so nothing changes.
+  - Set it after the `base.css` import: `:root { --zoo-placeholder: light-dark(var(--color-slate-600), var(--color-slate-400)); }`. Check it clears 4.5:1 on your input fill.
+  - Other inputs keep Nuxt UI's placeholder ink, and a field's own `ui.base` still wins.
+  - A placeholder color set on `ui.input` in app.config no longer reaches these three fields: set `--zoo-placeholder` instead.
+  - Forest sets a darker placeholder that clears 4.5:1 on its inputs in every scheme.
+
 ## 0.4.1
 
 ### 🩹 Fixes
